@@ -41,3 +41,13 @@ To use the Home icon as a standalone image, point an `<img>` tag at its SVG file
 ```
 
 [JavaScript and HTML guide](https://oss.vezham.com/docs/assets/guides/vanilla)
+
+## Catalog and SVG archive
+
+The package includes `catalog.json` for icon gallery metadata and
+`vezham-icons.zip` containing the available SVG weights. Both are generated
+from the same source as the icon components when the package is built.
+
+For a published version, these files are also available at
+`https://cdn.jsdelivr.net/npm/@vezham/icons@<version>/dist/catalog.json` and
+`https://cdn.jsdelivr.net/npm/@vezham/icons@<version>/dist/vezham-icons.zip`.

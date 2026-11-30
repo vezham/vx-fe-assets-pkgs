@@ -35,6 +35,12 @@
       "types": "./dist/icons/*.d.ts",
       "import": "./dist/icons/*.js"
     },
+    "./catalog.json": {
+      "default": "./dist/catalog.json"
+    },
+    "./vezham-icons.zip": {
+      "default": "./dist/vezham-icons.zip"
+    },
     "./createIcon": {
       "types": "./dist/createIcon.d.ts",
       "import": "./dist/createIcon.js"
@@ -63,5 +69,8 @@
   ],
   "scripts": {
     "build": "node scripts/build.cjs"
+  },
+  "devDependencies": {
+    "fflate": "0.8.3"
   }
 }

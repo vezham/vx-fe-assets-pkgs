@@ -10,6 +10,7 @@
 
 const fs = require('fs')
 const path = require('path')
+const { strToU8, zipSync } = require('fflate')
 const {
   escapeForJS,
   finishBuild,
@@ -567,6 +568,34 @@ for (const icon of icons) {
 }
 console.log(`  Direct SVGs: ${directSvgFiles}`)
 
+// ── gallery catalog and SVG archive ───────────────────────────────────────
+const weights = {
+  O: 'outline',
+  F: 'filled',
+  DO: 'duotone-outline',
+  DF: 'duotone-filled'
+}
+const archive = {}
+const catalog = icons.map(icon => {
+  const availableWeights = Object.keys(icon.weights).map(weight => weights[weight])
+  for (const [weight, inner] of Object.entries(icon.weights)) {
+    archive[`${weights[weight]}/${icon.kebab}.svg`] = strToU8(
+      buildStandaloneSvg(inner)
+    )
+  }
+  return [
+    icon.kebab,
+    icon.pascal,
+    icon.category,
+    [icon.kebab, ...(Array.isArray(icon.tags) ? icon.tags : [])].join(' '),
+    '',
+    availableWeights,
+    null
+  ]
+})
+fs.writeFileSync(path.join(DIST, 'catalog.json'), JSON.stringify(catalog))
+fs.writeFileSync(path.join(DIST, 'vezham-icons.zip'), zipSync(archive, { level: 6 }))
+
 // ── package.json ───────────────────────────────────────────────────────────
 writePackageJson(path.join(__dirname, '..'), DIST, {
   description: `Core vanilla JS icon components for ${icons.length}+ icons in 4 weights. Tree-shakeable, TypeScript-ready.`,
@@ -585,6 +614,8 @@ writePackageJson(path.join(__dirname, '..'), DIST, {
       types: './icons/*.d.ts',
       import: './icons/*.js'
     },
+    './catalog.json': { default: './catalog.json' },
+    './vezham-icons.zip': { default: './vezham-icons.zip' },
     './createIcon': {
       import: './createIcon.js',
       types: './createIcon.d.ts'
@@ -606,6 +637,8 @@ writePackageJson(path.join(__dirname, '..'), DIST, {
   files: [
     'index.js',
     'index.d.ts',
+    'catalog.json',
+    'vezham-icons.zip',
     'createIcon.js',
     'createIcon.d.ts',
     'icons/',
