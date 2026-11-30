@@ -577,7 +577,9 @@ const weights = {
 }
 const archive = {}
 const catalog = icons.map(icon => {
-  const availableWeights = Object.keys(icon.weights).map(weight => weights[weight])
+  const availableWeights = Object.keys(icon.weights).map(
+    weight => weights[weight]
+  )
   for (const [weight, inner] of Object.entries(icon.weights)) {
     archive[`${weights[weight]}/${icon.kebab}.svg`] = strToU8(
       buildStandaloneSvg(inner)
@@ -594,7 +596,10 @@ const catalog = icons.map(icon => {
   ]
 })
 fs.writeFileSync(path.join(DIST, 'catalog.json'), JSON.stringify(catalog))
-fs.writeFileSync(path.join(DIST, 'vezham-icons.zip'), zipSync(archive, { level: 6 }))
+fs.writeFileSync(
+  path.join(DIST, 'vezham-icons.zip'),
+  zipSync(archive, { level: 6 })
+)
 
 // ── package.json ───────────────────────────────────────────────────────────
 writePackageJson(path.join(__dirname, '..'), DIST, {
