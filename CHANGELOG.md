@@ -1,3 +1,17 @@
+## 27.1.0 (2026-11-30)
+
+### 🚀 Features
+
+- **icons:** add catalog and SVG archive ([cb93cff8](https://github.com/vezham/vx-fe-assets-pkgs/commit/cb93cff8))
+
+### 🏡 Chore
+
+- **icons:** reformat build script ([283183fe](https://github.com/vezham/vx-fe-assets-pkgs/commit/283183fe))
+
+### ❤️ Thank You
+
+- vx-vigneshwaran
+
 ## 27.0.4 (2026-11-21)
 
 ### 📖 Documentation
